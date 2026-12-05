@@ -1,0 +1,9 @@
+.terraform/
+*.tfstate*
+*.tfvars
+!terraform.tfvars.example
+.terraform.lock.hcl
+__pycache__/
+.pytest_cache/
+.venv/
+*.json.out
