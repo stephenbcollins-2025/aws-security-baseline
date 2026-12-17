@@ -4,6 +4,8 @@
 
 **Terraform that switches on the security fundamentals for an AWS account, plus a read-only Python auditor and incident playbooks for the attacks it detects.**
 
+> Initial version published Dec 2026; development continues in the open through issues and pull requests. Deployment evidence: [docs/evidence](docs/evidence/).
+
 It answers the first question in any cloud security review: *are logging, threat detection, continuous compliance and alerting actually on, and would we notice an attacker?*
 
 ## What it deploys
@@ -77,7 +79,7 @@ Confirm the SNS subscription email afterwards. **Cost note:** GuardDuty, Config 
 On every push, GitHub Actions runs:
 - `terraform fmt` and `terraform validate`
 - a Checkov IaC scan
-- pytest against **moto**, which simulates AWS in memory, so no real account or credentials are needed
+- 11 pytest tests against **moto**, which simulates AWS in memory, so no real account or credentials are needed
 
 ## Stack
 `Terraform` · `AWS (CloudTrail, GuardDuty, Config, KMS, S3, CloudWatch, EventBridge, SNS, IAM Access Analyzer)` · `Python / boto3` · `moto` · `pytest` · `Checkov` · `GitHub Actions` · `MITRE ATT&CK` · `CIS AWS Foundations` · `NIST CSF 2.0`
