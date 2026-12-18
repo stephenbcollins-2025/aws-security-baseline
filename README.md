@@ -4,7 +4,7 @@
 
 **Terraform that switches on the security fundamentals for an AWS account, plus a read-only Python auditor and incident playbooks for the attacks it detects.**
 
-> Initial version published Dec 2026; development continues in the open through issues and pull requests. Deployment evidence: [docs/evidence](docs/evidence/).
+> Initial version published Dec 2026; development continues in the open through issues and pull requests. Evidence: [docs/evidence](docs/evidence/) holds the Checkov scan now; `scripts/capture_evidence.sh` captures the live-account evidence from a sandbox deploy.
 
 It answers the first question in any cloud security review: *are logging, threat detection, continuous compliance and alerting actually on, and would we notice an attacker?*
 
@@ -73,6 +73,8 @@ terraform init && terraform plan && terraform apply
 ```
 
 Confirm the SNS subscription email afterwards. **Cost note:** GuardDuty, Config and CloudTrail data events are billed. Run it in a sandbox account and `terraform destroy` when done.
+
+To prove it works, run `scripts/capture_evidence.sh` before you destroy it. It creates GuardDuty sample findings, trips the trail-tampering alarm, reads Config compliance and runs the auditor against the account, then writes redacted text files to [docs/evidence](docs/evidence/). Steps and status: [docs/evidence/README.md](docs/evidence/README.md).
 
 ## CI
 

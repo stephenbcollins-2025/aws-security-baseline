@@ -43,3 +43,5 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Unit tests (moto, no AWS account)
         run: pytest -q tests
+      - name: Lint the evidence capture script
+        run: shellcheck scripts/capture_evidence.sh
