@@ -1,0 +1,24 @@
+Checkov 3.4.15 scan of terraform/, run 2026-12-18 with --skip-download (no network)
+
+Passed: 134   Failed: 0   Skipped: 9   Resources: 67
+
+Each skipped check, with the justification written next to the resource:
+
+CKV_AWS_111  aws_iam_policy_document.kms_logs
+             KMS key policies are resource policies; "*" means this key only
+CKV_AWS_356  aws_iam_policy_document.kms_logs
+             KMS key policies are resource policies; "*" means this key only
+CKV_AWS_109  aws_iam_policy_document.kms_logs
+             Account-root admin statement is the AWS-recommended default key policy
+CKV2_AWS_62  aws_s3_bucket.logs
+             Log bucket; object events are not acted on, CloudTrail digest validation covers integrity
+CKV2_AWS_62  aws_s3_bucket.access_logs
+             Access-log sink; event notifications not required
+CKV2_AWS_3   aws_guardduty_detector.main
+             Single account; org-wide delegated admin is out of scope for this baseline
+CKV_AWS_144  aws_s3_bucket.logs
+             Single-account lab; cross-region replication is a documented future enhancement
+CKV_AWS_144  aws_s3_bucket.access_logs
+             Single-account lab; replication out of scope
+CKV_AWS_145  aws_s3_bucket.access_logs
+             S3 server access logging only supports SSE-S3 destination buckets
